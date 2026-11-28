@@ -2,6 +2,7 @@ module TomaTech.EntryPoint (entrypoint) where
 
 import Control.Monad.IO.Class (MonadIO (liftIO))
 import Options.Declarative (Arg, Cmd, Def, Flag, Option (get), run_)
+import TomaTech.Timer ()
 
 entrypoint :: IO ()
 entrypoint = do

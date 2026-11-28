@@ -15,6 +15,7 @@ library
   exposed-modules:
     , TomaTech
     , TomaTech.EntryPoint
+    , TomaTech.Timer
   hs-source-dirs:   src
   default-language: GHC2024
   build-depends:
@@ -27,8 +28,12 @@ test-suite tomatech-test
   main-is:          Main.hs
   hs-source-dirs:   test
   default-language: GHC2024
+  other-modules:
+    , TomaTech.TimerSpec
+  build-tool-depends: hspec-discover:hspec-discover
   build-depends:
     , base      ^>=4.20.2.0
+    , hspec
     , tomatech
 
 executable tomatech
