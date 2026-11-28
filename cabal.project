@@ -3,3 +3,10 @@ packages: packages/*/*.cabal
 active-repositories: hackage.haskell.org:merge
 index-state:
  , hackage.haskell.org 2026-11-27T00:00:00Z
+
+-- optparse-declarative clone by @haruki7049
+source-repository-package
+    type: git
+    location: https://github.com/haruki7049/optparse-declarative.git
+    branch: master
+    tag: 2aac8dc72b937fbba02544ae13687fba8427f395

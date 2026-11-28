@@ -12,10 +12,14 @@ common warnings
 
 library
   import:           warnings
-  exposed-modules:  TomaTech
-  build-depends:    base ^>=4.20.2.0
+  exposed-modules:
+    , TomaTech
+    , TomaTech.EntryPoint
   hs-source-dirs:   src
   default-language: GHC2024
+  build-depends:
+    , base      ^>=4.20.2.0
+    , optparse-declarative
 
 test-suite tomatech-test
   import:           warnings
@@ -27,9 +31,11 @@ test-suite tomatech-test
     , base      ^>=4.20.2.0
     , tomatech
 
-executable tenpo
+executable tomatech
   import:           warnings
   main-is:          Main.hs
   hs-source-dirs:   app
   default-language: GHC2024
-  build-depends:    base ^>=4.20.2.0
+  build-depends:
+    , base      ^>=4.20.2.0
+    , tomatech

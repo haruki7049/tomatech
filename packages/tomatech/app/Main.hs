@@ -1,7 +1,6 @@
 module Main where
 
-import Prelude (IO, putStrLn)
+import TomaTech.EntryPoint (entrypoint)
 
 main :: IO ()
-main = do
-  putStrLn "Hello, tomatech..."
+main = entrypoint

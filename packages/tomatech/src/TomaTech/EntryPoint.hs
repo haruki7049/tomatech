@@ -1,0 +1,16 @@
+module TomaTech.EntryPoint (entrypoint) where
+
+import Control.Monad.IO.Class (MonadIO (liftIO))
+import Options.Declarative (Arg, Cmd, Def, Flag, Option (get), run_)
+
+entrypoint :: IO ()
+entrypoint = do
+  run_ tomatech
+
+-- Comamnd
+tomatech ::
+  Flag "g" '["greet"] "STRING" "greeting message" (Def "Hello" String) ->
+  Arg "NAME" String ->
+  Cmd "Simple greeting example" ()
+tomatech msg name =
+  liftIO $ putStrLn $ get msg ++ ", " ++ get name ++ "!"
