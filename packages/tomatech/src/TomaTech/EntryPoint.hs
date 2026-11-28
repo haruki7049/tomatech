@@ -11,6 +11,6 @@ entrypoint = do
 tomatech ::
   Flag "g" '["greet"] "STRING" "greeting message" (Def "Hello" String) ->
   Arg "NAME" String ->
-  Cmd "Simple greeting example" ()
+  Cmd "Simple CLI Pomodoro Timer" ()
 tomatech msg name =
   liftIO $ putStrLn $ get msg ++ ", " ++ get name ++ "!"
