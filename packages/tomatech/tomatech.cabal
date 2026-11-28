@@ -1,0 +1,35 @@
+cabal-version: 3.0
+name:          tomatech
+version:       0.1.0.0
+license:       MIT
+author:        haruki7049
+maintainer:    haruki7049@mail.haruki7049.dev
+category:      Game
+build-type:    Simple
+
+common warnings
+  ghc-options: -Wall
+
+library
+  import:           warnings
+  exposed-modules:  TomaTech
+  build-depends:    base ^>=4.20.2.0
+  hs-source-dirs:   src
+  default-language: GHC2024
+
+test-suite tomatech-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  main-is:          Main.hs
+  hs-source-dirs:   test
+  default-language: GHC2024
+  build-depends:
+    , base      ^>=4.20.2.0
+    , tomatech
+
+executable tenpo
+  import:           warnings
+  main-is:          Main.hs
+  hs-source-dirs:   app
+  default-language: GHC2024
+  build-depends:    base ^>=4.20.2.0
