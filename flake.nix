@@ -38,7 +38,6 @@
           ...
         }:
         let
-
           nativeBuildInputs = [
             pkgs.cabal-install # Haskell cabal package manager
             pkgs.haskell-language-server # Haskell language server
