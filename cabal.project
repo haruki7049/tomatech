@@ -1,8 +1,5 @@
-packages: packages/*/*.cabal
-
-active-repositories: hackage.haskell.org:merge
-index-state:
- , hackage.haskell.org 2026-11-27T00:00:00Z
+packages:
+  ./packages/tomatech
 
 -- optparse-declarative clone by @haruki7049
 source-repository-package

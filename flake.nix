@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    haskell-flake.url = "github:srid/haskell-flake";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -9,6 +10,10 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Haskell inputs
+    optparse-declarative.url = "github:haruki7049/optparse-declarative";
+    optparse-declarative.flake = false;
   };
 
   outputs =
@@ -22,6 +27,7 @@
 
       imports = [
         inputs.treefmt-nix.flakeModule
+        inputs.haskell-flake.flakeModule
       ];
 
       perSystem =
@@ -32,23 +38,14 @@
           ...
         }:
         let
-          # The replacement of pkgs.haskellPackages
-          hp = pkgs.haskell.packages.ghc9103.extend (
-            pkgs.haskell.lib.compose.packageSourceOverrides {
-              tomatech = ./packages/tomatech;
-            }
-          );
 
-          GHC = hp.ghc;
           nativeBuildInputs = [
-            GHC # Haskell compiler
             pkgs.cabal-install # Haskell cabal package manager
             pkgs.haskell-language-server # Haskell language server
-            hp.hspec-discover # Hspec test discover & runner tool
             pkgs.nil # Nix LSP
           ];
 
-          buildInputs = [ ];
+          TOMATECH_FINAL_DRV = config.haskellProjects.default.outputs.packages.tenpo.package;
         in
         {
           treefmt = {
@@ -74,19 +71,29 @@
             programs.shfmt.enable = true;
           };
 
-          checks = {
-            inherit (hp) tomatech;
+          haskellProjects.default = {
+            basePackages = pkgs.haskell.packages.ghc9103;
+
+            packages = {
+              optparse-declarative.source = inputs.optparse-declarative;
+            };
+
+            devShell = {
+              enable = true;
+              hlsCheck.enable = true;
+              hoogle = true;
+              tools = hp: {
+                hspec-discover = hp.hspec-discover; # Hspec test discover & runner tool
+              };
+
+              mkShellArgs = {
+                inherit nativeBuildInputs;
+              };
+            };
           };
 
-          packages = {
-            default = hp.tomatech;
-            inherit (hp) tomatech;
-          };
-
-          devShells.default = pkgs.mkShell {
-            inherit buildInputs nativeBuildInputs;
-            inputsFrom = [ config.treefmt.build.devShell ];
-          };
+          # packages.tomatech and etc are defined via haskell-flake.
+          packages.default = TOMATECH_FINAL_DRV;
         };
     };
 }
